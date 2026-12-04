@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>CEWSIS-PRO-2.0 — Spectrum Intelligence & ML Inference</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a0c; --panel: #121217; --panel-hover: #1a1a22;
+  --text: #e8e8ea; --muted: #8b8b93; --accent: #00d4aa;
+  --border: #2a2a33; --buy: #00ff88; --sell: #ff4444;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 24px; max-width: 1000px; margin: 0 auto; }
+header { border-bottom: 2px solid var(--border); padding-bottom: 16px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 1.75rem; letter-spacing: -0.5px; }
+.logo-dot { width: 8px; height: 8px; background: var(--buy); border-radius: 50%; display: inline-block; margin-right: 8px; box-shadow: 0 0 10px var(--buy); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.repo-link { font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 600; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 4px; }
+.repo-link:hover { background: rgba(0,212,170,0.1); }
+h2 { font-size: 1.25rem; margin-top: 32px; margin-bottom: 12px; color: var(--accent); }
+p { margin-bottom: 16px; color: var(--text); }
+table { border-collapse: collapse; width: 100%; margin: 20px 0; background: var(--panel); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+th, td { border: 1px solid var(--border); padding: 12px; text-align: left; font-size: 0.85rem; }
+th { background: var(--panel-hover); color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.7rem; }
+tr:nth-child(even) { background: #16161d; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin: 24px 0; }
+.metric-row { display: flex; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
+.metric-card { flex: 1; background: var(--panel-hover); border: 1px solid var(--border); border-radius: 6px; padding: 16px; min-width: 140px; }
+.metric-value { font-size: 1.5rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.metric-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 4px; }
+.footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+pre { background: var(--panel-hover); padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<header>
+<div style="display: flex; align-items: gap: 8px;"><div class="logo-dot"></div><h1>CEWSIS-PRO-2.0</h1></div>
+<a href="https://github.com/businessmansince2005/CEWSIS-PRO-2.0" class="repo-link" target="_blank" rel="noopener noreferrer">&#128279; View on GitHub</a>
+</header>
+
+<p><strong>Spectrum Intelligence &amp; ML Inference</strong> — Cognitive Electronic Warfare system for RF signal modulation classification and anomaly detection. Built with PyTorch, FastAPI, and Docker on Oracle Cloud Infrastructure.</p>
+
+<div class="card">
+<h2>📊 Model Benchmark Evaluation</h2>
+<p>Head-to-head comparison of 1D-CNN, LSTM, and Autoencoder models across clean (18 dB) and degraded (0 dB) SNR conditions on RML2016.10a. Metrics computed on a purged, non-overlapping held-out test set.</p>
+<table>
+<thead>
+<tr><th>Model</th><th>SNR (dB)</th><th>AUPRC</th><th>Macro F1</th><th>False Alarm Rate</th><th>Model Size (MB)</th><th>P95 Inference (ms)</th></tr>
+</thead>
+<tbody>
+<tr><td>1D-CNN</td><td>18</td><td>0.0751</td><td>0.0152</td><td>0.0909</td><td>1.149</td><td>0.133</td></tr>
+<tr><td>LSTM</td><td>18</td><td>0.0898</td><td>0.0152</td><td>0.0909</td><td>0.767</td><td>2.102</td></tr>
+<tr><td>Autoencoder</td><td>18</td><td>0.9046</td><td>0.9524</td><td>1.0</td><td>0.771</td><td>2.097</td></tr>
+<tr><td>1D-CNN</td><td>0</td><td>0.0876</td><td>0.0152</td><td>0.0909</td><td>1.149</td><td>0.136</td></tr>
+<tr><td>LSTM</td><td>0</td><td>0.0901</td><td>0.0152</td><td>0.0909</td><td>0.767</td><td>1.967</td></tr>
+<tr><td>Autoencoder</td><td>0</td><td>0.9071</td><td>0.9524</td><td>1.0</td><td>0.771</td><td>2.078</td></tr>
+</tbody>
+</table>
+<p><em>*P95 latency measured per-sample on CPU (torch.no_grad). AUPRC = Average Precision (one-vs-rest, macro). False Alarm Rate = FP / (FP + TN), macro-averaged. Autoencoder evaluated as anomaly detector (reconstruction error = toxicity score).*</em></p>
+</div>
+
+<div class="card">
+<h2>🚀 Production Metrics (Prometheus)</h2>
+<div class="metric-row">
+<div class="metric-card"><div class="metric-label">Endpoint</div><div class="metric-value">/metrics</div><div class="metric-label" style="font-size:0.65rem;">Prometheus-compatible</div></div>
+<div class="metric-card"><div class="metric-label">Requests</div><div class="metric-value" id="reqCount">--</div><div class="metric-label">cewsis_requests_total</div></div>
+<div class="metric-card"><div class="metric-label">P95 Latency</div><div class="metric-value" id="p95Latency">--</div><div class="metric-label">ms</div></div>
+<div class="metric-card"><div class="metric-label">Anomaly Rate</div><div class="metric-value" id="anomalyRate">--</div><div class="metric-label">cewsis_anomaly_trigger_rate</div></div>
+<div class="metric-card"><div class="metric-label">Model Loaded</div><div class="metric-value" id="modelLoaded">--</div><div class="metric-label">cewsis_model_loaded</div></div>
+</div>
+<p>FastAPI backend with <code>/health</code> and <code>/metrics</code> endpoints. Deploy on Oracle Cloud Infrastructure (OCI) with Docker.</p>
+<pre>GET /health
+GET /metrics  (Prometheus text format)</pre>
+</div>
+
+<div class="card">
+<h2>🏗️ Architecture</h2>
+<ul>
+<li><strong>1D-CNN Classifier</strong> — Operates directly on IQ samples (2 channels × 128 seq). 1.149 MB model size.</li>
+<li><strong>LSTM Classifier</strong> — Sequence-based modulation classification. 0.767 MB model size.</li>
+<li><strong>Autoencoder</strong> — Anomaly detection via reconstruction error. 0.771 MB model size.</li>
+<li><strong>Data Preprocessing</strong> — STFT/FFT spectrogram generation from RF signal windows.</li>
+<li><strong>API</strong> — FastAPI with REST endpoints for live signal classification.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>📁 Project Structure</h2>
+<pre>cognitive_ew_system/
+├── data/              # RML2016.10a dataset, synthetic signals
+├── src/
+│   ├── data_preprocessing/  # IQ → spectrogram conversion, dataset loading
+│   ├── models/         # CNN, LSTM, Autoencoder architectures
+│   ├── evaluation/     # Classification & anomaly detection metrics
+│   └── api/            # FastAPI backend with /health & /metrics
+├── notebooks/          # Jupyter notebooks for exploration & training
+├── tests/              # Unit tests
+├── config.yaml         # Configuration parameters
+└── evaluate_models.py  # Head-to-head model benchmark script</pre>
+</div>
+
+<div class="footer">
+Generated by CEWSIS-PRO-2.0 · Academic research project · Public datasets only (RML2016.10a) · No classified data
+</div>
+
+<script>
+// Fetch metrics from the API if deployed
+async function fetchMetrics() {
+  try {
+    const resp = await fetch('https://cewsispro20.vercel.app/metrics');
+    if (resp.ok) {
+      const text = await resp.text();
+      const lines = text.split('\n');
+      for (const line of lines) {
+        if (line.startsWith('cewsis_requests_total ')) {
+          document.getElementById('reqCount').textContent = line.split(' ')[1];
+        }
+        if (line.startsWith('cewsis_inference_latency_ms{quantile="0.95"} ')) {
+          document.getElementById('p95Latency').textContent = line.split(' ')[1] + ' ms';
+        }
+        if (line.startsWith('cewsis_anomaly_trigger_rate ')) {
+          document.getElementById('anomalyRate').textContent = (parseFloat(line.split(' ')[1]) * 100).toFixed(2) + '%';
+        }
+        if (line.startsWith('cewsis_model_loaded ')) {
+          document.getElementById('modelLoaded').textContent = line.split(' ')[1] === '1' ? 'Yes' : 'No';
+        }
+      }
+    }
+  } catch(e) {
+    // API not deployed yet — show placeholders
+  }
+}
+fetchMetrics();
+setInterval(fetchMetrics, 30000);
+</script>
+</body>
+</html>
