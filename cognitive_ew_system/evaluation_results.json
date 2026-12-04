@@ -1,0 +1,58 @@
+[
+  {
+    "model": "1D-CNN",
+    "snr_db": 18,
+    "auprc": 0.0751,
+    "macro_f1": 0.0152,
+    "false_alarm_rate": 0.0909,
+    "p95_latency_ms": 0.133,
+    "model_size_mb": 1.149
+  },
+  {
+    "model": "LSTM",
+    "snr_db": 18,
+    "auprc": 0.0898,
+    "macro_f1": 0.0152,
+    "false_alarm_rate": 0.0909,
+    "p95_latency_ms": 2.102,
+    "model_size_mb": 0.767
+  },
+  {
+    "model": "Autoencoder",
+    "snr_db": 18,
+    "auprc": 0.9046,
+    "macro_f1": 0.9524,
+    "false_alarm_rate": 1.0,
+    "roc_auc": 0.4337,
+    "p95_latency_ms": 2.097,
+    "model_size_mb": 0.771
+  },
+  {
+    "model": "1D-CNN",
+    "snr_db": 0,
+    "auprc": 0.0876,
+    "macro_f1": 0.0152,
+    "false_alarm_rate": 0.0909,
+    "p95_latency_ms": 0.136,
+    "model_size_mb": 1.149
+  },
+  {
+    "model": "LSTM",
+    "snr_db": 0,
+    "auprc": 0.0901,
+    "macro_f1": 0.0152,
+    "false_alarm_rate": 0.0909,
+    "p95_latency_ms": 1.967,
+    "model_size_mb": 0.767
+  },
+  {
+    "model": "Autoencoder",
+    "snr_db": 0,
+    "auprc": 0.9071,
+    "macro_f1": 0.9524,
+    "false_alarm_rate": 1.0,
+    "roc_auc": 0.4355,
+    "p95_latency_ms": 2.078,
+    "model_size_mb": 0.771
+  }
+]
