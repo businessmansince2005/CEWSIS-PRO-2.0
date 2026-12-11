@@ -52,13 +52,13 @@ def iq_to_spectrogram(iq_data: np.ndarray, n_fft: int = 256, hop_length: int = 6
             nperseg=n_fft,
             noverlap=n_fft - hop_length,
             window=window,
-            return_onesided=True
+            return_onesided=False
         )
         # Take magnitude
         spectrogram = np.abs(stft)
     else:
         # For short signals, use single FFT
-        stft = np.fft.rfft(iq_data, n=n_fft)
+        stft = np.fft.fft(iq_data, n=n_fft)
         spectrogram = np.abs(stft).reshape(-1, 1)
     
     # Apply log scale for better visualization and numerical stability

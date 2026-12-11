@@ -96,6 +96,13 @@ def test_iq_to_spectrogram():
     assert np.all(spec >= 0)  # Log magnitude should be non-negative
 
 
+def test_short_complex_iq_uses_full_fft():
+    samples = np.exp(2j * np.pi * np.arange(128) / 16)
+    spec = iq_to_spectrogram(samples, n_fft=256)
+    assert spec.shape == (256, 1)
+    assert np.isfinite(spec).all()
+
+
 def test_batch_iq_to_spectrograms():
     """Test batch spectrogram generation."""
     # Create test dataset
